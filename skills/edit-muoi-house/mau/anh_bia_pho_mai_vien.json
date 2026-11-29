@@ -1,0 +1,11 @@
+{
+ "video": "px/IMG_9731.mov", "giay": 1.2, "ra": "ra/Anh_bia_pho_mai_vien.jpg",
+ "the": [
+  {"x":540,"y":420,"dong":[{"chu":"KHÁCH GHIỀN","co":118,"mau":"xanh","nghieng":4}]},
+  {"x":540,"y":590,"dong":[{"chu":"PHÔ MAI VIÊN","co":150,"mau":"cam","day":16,"nghieng":4}]},
+  {"x":540,"y":770,"hang":true,"gap":6,"nghieng_ca":4,"dong":[{"chu":"mua luôn","co":92},{"chu":"3 PHẦN!","co":138,"mau":"do","day":14}]},
+  {"x":520,"y":935,"dong":[{"chu":"không uống nước luôn","co":70,"mau":"trang","vien":"xanh","day":9,"nghieng":4}]},
+  {"x":890,"y":290,"dong":[{"emoji":"🧀","co":160}]},
+  {"x":930,"y":1050,"dong":[{"emoji":"😋","co":120}]}
+ ]
+}

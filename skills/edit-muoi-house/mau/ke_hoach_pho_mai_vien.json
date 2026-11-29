@@ -1,0 +1,758 @@
+{
+ "ra": "ra/Pho_mai_vien_v1.mp4",
+ "toc_do": 1.1,
+ "doan": [
+  {
+   "video": "px/IMG_9731.mov",
+   "tu": 0.0,
+   "den": 2.4,
+   "tieng": {
+    "video": "px/IMG_9730.mov",
+    "tu": 4.76
+   }
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 0.0,
+   "den": 1.3
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 2.0,
+   "den": 4.34
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 7.14,
+   "den": 8.42
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 8.7,
+   "den": 9.96
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 10.52,
+   "den": 11.42
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 18.02,
+   "den": 21.0
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 21.0,
+   "den": 22.55,
+   "toc_do": 0.75,
+   "am_luong": 0.35
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 22.55,
+   "den": 25.12
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 25.7,
+   "den": 26.8
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 26.8,
+   "den": 29.7
+  },
+  {
+   "video": "px/IMG_9730.mov",
+   "tu": 29.72,
+   "den": 32.6
+  },
+  {
+   "video": "px/IMG_9735.mov",
+   "tu": 0.0,
+   "den": 5.6
+  }
+ ],
+ "chop": [
+  1,
+  12
+ ],
+ "phu_de": [
+  {
+   "doan": 1,
+   "tu": 0.0,
+   "den": 1.28,
+   "chu": "Mua phô mai viên không vậy đó hả?",
+   "nhan": [
+    "phô",
+    "mai",
+    "viên"
+   ]
+  },
+  {
+   "doan": 2,
+   "tu": 2.04,
+   "den": 3.12,
+   "chu": "Mấy người mấy phần vậy?",
+   "nhan": [
+    "mấy",
+    "phần"
+   ]
+  },
+  {
+   "doan": 3,
+   "tu": 7.16,
+   "den": 8.38,
+   "chu": "Ủa, không uống nước gì hết trơn hả?",
+   "nhan": [
+    "không",
+    "uống",
+    "nước"
+   ]
+  },
+  {
+   "doan": 4,
+   "tu": 8.74,
+   "den": 9.9,
+   "chu": "Ăn phô mai viên không vậy hả?",
+   "nhan": [
+    "phô",
+    "mai",
+    "viên"
+   ]
+  },
+  {
+   "doan": 5,
+   "tu": 10.58,
+   "den": 11.4,
+   "chu": "Ủa, nó ghiền!",
+   "nhan": [
+    "ghiền"
+   ]
+  },
+  {
+   "doan": 6,
+   "tu": 18.06,
+   "den": 19.4,
+   "chu": "Mua 3 phần phô mai viên",
+   "nhan": [
+    "3",
+    "phần"
+   ]
+  },
+  {
+   "doan": 6,
+   "tu": 19.44,
+   "den": 20.98,
+   "chu": "Cho mình show ra cho coi coi",
+   "nhan": [
+    "show"
+   ]
+  },
+  {
+   "doan": 8,
+   "tu": 22.6,
+   "den": 23.32,
+   "chu": "Ôi ôi!"
+  },
+  {
+   "doan": 8,
+   "tu": 23.32,
+   "den": 25.1,
+   "chu": "Ngon ghê, ngon ghê!",
+   "nhan": [
+    "ngon",
+    "ghê"
+   ]
+  },
+  {
+   "doan": 9,
+   "tu": 25.76,
+   "den": 26.78,
+   "chu": "Ăn review coi!",
+   "nhan": [
+    "review"
+   ]
+  },
+  {
+   "doan": 11,
+   "tu": 29.78,
+   "den": 31.46,
+   "chu": "Một từ thôi: bá cháy!",
+   "nhan": [
+    "bá",
+    "cháy"
+   ]
+  },
+  {
+   "doan": 11,
+   "tu": 31.46,
+   "den": 32.58,
+   "chu": "Khách nhà em bá cháy lắm!",
+   "nhan": [
+    "bá",
+    "cháy"
+   ]
+  }
+ ],
+ "the": [
+  {
+   "vao": 0.05,
+   "ra": {
+    "doan": 1
+   },
+   "x": 520,
+   "y": 560,
+   "am": "pop",
+   "dong": [
+    {
+     "chu": "KHÁCH GHIỀN",
+     "co": 118,
+     "mau": "xanh",
+     "nghieng": 4
+    }
+   ]
+  },
+  {
+   "vao": 0.3,
+   "ra": {
+    "doan": 1
+   },
+   "x": 540,
+   "y": 720,
+   "lac": 1.5,
+   "am": "pop",
+   "dong": [
+    {
+     "chu": "PHÔ MAI VIÊN",
+     "co": 150,
+     "mau": "cam",
+     "day": 16,
+     "nghieng": 4
+    }
+   ]
+  },
+  {
+   "vao": 0.62,
+   "ra": {
+    "doan": 1
+   },
+   "x": 560,
+   "y": 870,
+   "am": "ding",
+   "dong": [
+    {
+     "chu": "mua luôn 3 phần!",
+     "co": 92,
+     "nghieng": 4
+    }
+   ]
+  },
+  {
+   "vao": 0.45,
+   "ra": {
+    "doan": 1
+   },
+   "x": 880,
+   "y": 450,
+   "hieu_ung": "spin",
+   "dong": [
+    {
+     "emoji": "🧀",
+     "co": 150
+    }
+   ]
+  },
+  {
+   "vao": 0.8,
+   "ra": {
+    "doan": 1
+   },
+   "x": 870,
+   "y": 1010,
+   "hieu_ung": "spin",
+   "dong": [
+    {
+     "emoji": "😋",
+     "co": 120
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 2,
+    "giay": 3.66
+   },
+   "ra": {
+    "doan": 3
+   },
+   "x": 540,
+   "y": 800,
+   "hieu_ung": "slam",
+   "am": "boom",
+   "rung": {
+    "dai": 0.45,
+    "manh": 22
+   },
+   "hang": true,
+   "gap": 0,
+   "dong": [
+    {
+     "chu": "3",
+     "co": 230,
+     "mau": "cam",
+     "day": 20,
+     "nghieng": -6
+    },
+    {
+     "chu": "PHẦN!!",
+     "co": 150,
+     "day": 15,
+     "nghieng": -6
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 2,
+    "giay": 3.66,
+    "cong": 0.15
+   },
+   "ra": {
+    "doan": 3
+   },
+   "x": 870,
+   "y": 620,
+   "hieu_ung": "spin",
+   "am": "pop",
+   "dong": [
+    {
+     "emoji": "😱",
+     "co": 130
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 3,
+    "cong": 0.05
+   },
+   "ra": {
+    "doan": 5
+   },
+   "x": 540,
+   "y": 560,
+   "dong": [
+    {
+     "chu": "CHỈ ĂN PHÔ MAI VIÊN",
+     "co": 84,
+     "nghieng": -3
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 3,
+    "cong": 0.35
+   },
+   "ra": {
+    "doan": 5
+   },
+   "x": 540,
+   "y": 700,
+   "lac": 1,
+   "am": "pop",
+   "hang": true,
+   "dong": [
+    {
+     "chu": "KHÔNG NƯỚC",
+     "co": 110,
+     "mau": "do",
+     "day": 12,
+     "nghieng": -3
+    },
+    {
+     "emoji": "🚫",
+     "co": 110
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 5,
+    "giay": 10.9
+   },
+   "ra": {
+    "doan": 6
+   },
+   "x": 540,
+   "y": 620,
+   "hieu_ung": "slam",
+   "am": "boom",
+   "rung": {
+    "dai": 0.35,
+    "manh": 16
+   },
+   "dong": [
+    {
+     "chu": "GHIỀN",
+     "co": 190,
+     "mau": "cam",
+     "day": 18,
+     "nghieng": 5
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 5,
+    "giay": 10.9,
+    "cong": 0.2
+   },
+   "ra": {
+    "doan": 6
+   },
+   "x": 600,
+   "y": 790,
+   "dong": [
+    {
+     "chu": "thiệt sự!",
+     "co": 104,
+     "nghieng": 5
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 5,
+    "giay": 10.9,
+    "cong": 0.3
+   },
+   "ra": {
+    "doan": 6
+   },
+   "x": 190,
+   "y": 520,
+   "hieu_ung": "spin",
+   "am": "pop",
+   "dong": [
+    {
+     "emoji": "😍",
+     "co": 130
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 6,
+    "giay": 19.6
+   },
+   "ra": {
+    "doan": 8
+   },
+   "x": 540,
+   "y": 430,
+   "lac": 1.2,
+   "dong": [
+    {
+     "chu": "SHOW HÀNG",
+     "co": 140,
+     "mau": "cam",
+     "day": 15,
+     "nghieng": -4
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 6,
+    "giay": 19.9
+   },
+   "ra": {
+    "doan": 8
+   },
+   "x": 540,
+   "y": 590,
+   "hang": true,
+   "gap": 20,
+   "dong": [
+    {
+     "emoji": "🧀",
+     "co": 100
+    },
+    {
+     "emoji": "🧀",
+     "co": 100
+    },
+    {
+     "emoji": "🧀",
+     "co": 100
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 7,
+    "cong": 0.1
+   },
+   "ra": {
+    "doan": 8
+   },
+   "x": 540,
+   "y": 760,
+   "hieu_ung": "slam",
+   "lac": 2,
+   "rung": {
+    "dai": 0.3,
+    "manh": 12
+   },
+   "hang": true,
+   "dong": [
+    {
+     "chu": "WOW!!",
+     "co": 170,
+     "mau": "vang",
+     "day": 17,
+     "nghieng": -5
+    },
+    {
+     "emoji": "🤩",
+     "co": 130
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 8,
+    "giay": 23.35
+   },
+   "ra": {
+    "doan": 9
+   },
+   "x": 540,
+   "y": 560,
+   "hieu_ung": "slam",
+   "lac": 1.5,
+   "am": "ding",
+   "rung": {
+    "dai": 0.3,
+    "manh": 10
+   },
+   "dong": [
+    {
+     "chu": "NGON GHÊ",
+     "co": 160,
+     "mau": "cam",
+     "day": 16,
+     "nghieng": 4
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 8,
+    "giay": 23.6
+   },
+   "ra": {
+    "doan": 9
+   },
+   "x": 880,
+   "y": 420,
+   "hieu_ung": "spin",
+   "dong": [
+    {
+     "emoji": "😋",
+     "co": 130
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 9,
+    "cong": 0.05
+   },
+   "ra": {
+    "doan": 11
+   },
+   "x": 540,
+   "y": 480,
+   "dong": [
+    {
+     "chu": "REVIEW NÈ!",
+     "co": 120,
+     "nghieng": -4
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 10,
+    "cong": 0.2
+   },
+   "ra": {
+    "doan": 11
+   },
+   "x": 860,
+   "y": 380,
+   "hieu_ung": "spin",
+   "am": "pop",
+   "dong": [
+    {
+     "emoji": "🤤",
+     "co": 120
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 11,
+    "giay": 30.6
+   },
+   "ra": {
+    "doan": 12
+   },
+   "x": 540,
+   "y": 560,
+   "hieu_ung": "slam",
+   "lac": 1.5,
+   "am": "boom",
+   "rung": {
+    "dai": 0.4,
+    "manh": 18
+   },
+   "dong": [
+    {
+     "chu": "BÁ CHÁY",
+     "co": 180,
+     "mau": "cam",
+     "day": 18,
+     "nghieng": -5
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 11,
+    "giay": 30.8
+   },
+   "ra": {
+    "doan": 12
+   },
+   "x": 880,
+   "y": 400,
+   "hieu_ung": "spin",
+   "am": "sparkle",
+   "dong": [
+    {
+     "emoji": "🔥",
+     "co": 140
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 12,
+    "cong": 0.1
+   },
+   "ra": "het",
+   "x": 540,
+   "y": 500,
+   "am": "pop",
+   "dong": [
+    {
+     "chu": "GHIỀN QUÁ TRỜI",
+     "co": 120,
+     "nghieng": 4
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 12,
+    "cong": 0.35
+   },
+   "ra": "het",
+   "x": 540,
+   "y": 660,
+   "lac": 1.2,
+   "am": "ding",
+   "dong": [
+    {
+     "chu": "PHÔ MAI VIÊN",
+     "co": 150,
+     "mau": "cam",
+     "day": 16,
+     "nghieng": 4
+    }
+   ]
+  },
+  {
+   "vao": {
+    "doan": 12,
+    "cong": 0.8
+   },
+   "ra": "het",
+   "x": 540,
+   "y": 1330,
+   "am": "pop",
+   "hang": true,
+   "dong": [
+    {
+     "chu": "Ghé ăn thử nha!",
+     "co": 96,
+     "nghieng": 4
+    },
+    {
+     "emoji": "👋",
+     "co": 100
+    }
+   ]
+  }
+ ],
+ "am": [
+  {
+   "ten": "whoosh",
+   "vao": {
+    "doan": 3,
+    "cong": -0.1
+   }
+  },
+  {
+   "ten": "whoosh",
+   "vao": {
+    "doan": 6,
+    "giay": 19.5
+   }
+  },
+  {
+   "ten": "whoosh",
+   "vao": {
+    "doan": 9,
+    "cong": -0.1
+   }
+  },
+  {
+   "ten": "whoosh",
+   "vao": {
+    "doan": 12,
+    "cong": -0.1
+   }
+  }
+ ],
+ "wow": [
+  {
+   "vao": {
+    "doan": 7
+   },
+   "ra": {
+    "doan": 7,
+    "cuoi": true
+   },
+   "x": 640,
+   "y": 1100,
+   "zoom": 1.22,
+   "ban_kinh": 260
+  }
+ ]
+}
