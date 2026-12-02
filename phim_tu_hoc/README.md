@@ -4,10 +4,10 @@
 
 | Thông số | Giá trị |
 |---|---|
-| Thời lượng | ~5 phút 46 giây |
+| Thời lượng | ~5 phút 38 giây |
 | Khung hình | 16:9 · 1920×1080 · 25 fps · H.264 |
 | Âm thanh | AAC 48 kHz stereo, chuẩn hóa -16 LUFS |
-| Giọng đọc | Giọng nam tiếng Việt (tổng hợp bằng mô hình MMS-TTS, hạ tông, EQ ấm) |
+| Giọng đọc | Một giọng nam tiếng Việt duy nhất từ đầu đến cuối (MMS-TTS, đọc trọn từng câu với cùng tham số, hạ tông, EQ ấm) |
 | Nhạc nền | Giao hưởng tổng hợp (dây, kèn đồng, hợp xướng, đàn hạc, timpani) – tự soạn, không vướng bản quyền |
 | Phụ đề | Tiếng Việt, gắn cứng trong video + tệp `phu_de.srt` riêng |
 
@@ -20,7 +20,7 @@
 2. **Hành trình tự học (1911)**: tàu rời Bến Nhà Rồng 05/6/1911, bản đồ hành trình Sài Gòn → Marseille, vở ghi từ mới tiếng Pháp viết tay, thẻ từ vựng.
 3. **Thành quả của sự kiên trì**: tủ sách, bản thảo được sửa lỗi tiếng Pháp, báo *Le Paria* (Người cùng khổ) năm 1922.
 4. **Kỷ nguyên số**: báo xưa tan thành dữ liệu, mạng nơ-ron AI, “chắt chiu từng trang sách” ↔ “tri thức kết nối toàn cầu”.
-5. **Người cán bộ Kiểm sát trong kỷ nguyên số**: **ảnh Kiểm sát viên** + các bảng nội dung (tự học, phần mềm nghiệp vụ, bảo mật, lan tỏa).
+5. **Người cán bộ Kiểm sát trong kỷ nguyên số**: **ảnh Kiểm sát viên** (`assets/kiem_sat_vien.jpg`, hiển thị nguyên vẹn) + các bảng nội dung (tự học, phần mềm nghiệp vụ, bảo mật, lan tỏa).
 6. **Kết thúc**: chân dung/tưởng niệm, Quốc kỳ tung bay, khẩu hiệu, dòng chữ kết phim.
 
 Các đoạn tư liệu là **hình ảnh tái hiện** bằng đồ họa (có ghi nhãn trên hình), vì môi trường dựng phim không truy cập được kho ảnh tư liệu.
@@ -50,7 +50,7 @@ Muốn thay giọng máy bằng giọng người đọc thật: thu âm từng c
 
 ## Cấu trúc mã nguồn
 - `script_data.py` – lời thuyết minh từng phân cảnh, tiêu đề, dòng chữ kết phim.
-- `tts.py` – giọng đọc tiếng Việt (facebook/mms-tts-vie), tách theo dấu câu để ngắt nghỉ.
+- `tts.py` – giọng đọc tiếng Việt (facebook/mms-tts-vie): đọc trọn mỗi câu một lần để giữ một ngữ điệu, rồi chèn khoảng ngắt tại dấu câu dựa trên độ dài ký tự mô hình dự đoán.
 - `render.py` – toàn bộ đồ họa, hiệu ứng phim tư liệu, chuyển cảnh.
 - `music.py` – nhạc nền giao hưởng tổng hợp.
 - `mix.py` – xử lý giọng, ducking nhạc, phụ đề ASS/SRT, xuất phim.

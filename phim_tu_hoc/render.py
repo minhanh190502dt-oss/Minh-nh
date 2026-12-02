@@ -934,7 +934,7 @@ def prosecutor_photo():
 def prosecutor_panel():
     """Khung ảnh Kiểm sát viên: ảnh giữ nguyên tỉ lệ, không cắt, không chỉnh sửa khuôn mặt/trang phục."""
     ph, real = prosecutor_photo()
-    box_w, box_h = 700, 820
+    box_w, box_h = 880, 587
     fit = ImageOps.contain(ph, (box_w, box_h), Image.LANCZOS)
     bg = ImageOps.fit(ph, (box_w, box_h)).filter(ImageFilter.GaussianBlur(30))
     bg = Image.blend(bg, Image.new("RGB", bg.size, (5, 20, 40)), 0.55)
@@ -949,10 +949,10 @@ def scene5_frame(t, L, E):
     z = 1.0 + 0.04 * seg(t, 0, E)
     pw, ph = int(panel.width * z), int(panel.height * z)
     pan = panel.resize((pw, ph), Image.LANCZOS)
-    px, py = 130 + (700 - pw) // 2, 95 + (820 - ph) // 2
+    px, py = 70 + (880 - pw) // 2, 250 + (587 - ph) // 2
     lay, d = overlay(img)
     g = radial_glow(560, (30, 140, 230), 2.0)
-    lay.alpha_composite(with_alpha(g, 0.6 * a_in), (480 - 560, 505 - 560))
+    lay.alpha_composite(with_alpha(g, 0.6 * a_in), (510 - 560, 543 - 560))
     img.alpha_composite(lay)
     img.alpha_composite(with_alpha(pan, a_in), (px, py))
     lay, d = overlay(img)
@@ -995,7 +995,7 @@ def scene5_frame(t, L, E):
             if c > 0:
                 d.line([(bx + 52, y), (bx + 70, y + 20), (bx + 98, y - 22)], fill=rgba(GOLD2, 255 * c), width=7)
             img.alpha_composite(lay)
-            text(img, s, (bx + 140, y), SANS_M(38), WHITE, anchor="lm", a=a * (0.45 + 0.55 * c))
+            text(img, s, (bx + 135, y), SANS_M(33), WHITE, anchor="lm", a=a * (0.45 + 0.55 * c))
     a = card(2)
     if a > 0:
         hud_box(img, bx, by, bw, bh, a, "LÀM CHỦ CÔNG CỤ SỐ")
@@ -1021,7 +1021,7 @@ def scene5_frame(t, L, E):
         items = ["Bảo mật thông tin", "Bảo vệ bí mật công tác", "Kiểm chứng tính chính xác dữ liệu", "Trách nhiệm người tiến hành tố tụng"]
         for k, s in enumerate(items):
             c = seg(t, L[3] + 2 + k * 2.4, L[3] + 2.6 + k * 2.4) * a
-            text(img, "◆  " + s, (bx + 280, by + 160 + k * 110), SANS_M(34), WHITE, anchor="lm", a=c)
+            text(img, "◆  " + s, (bx + 265, by + 160 + k * 110), SANS_M(30), WHITE, anchor="lm", a=c)
     a = card(4)
     if a > 0:
         hud_box(img, bx, by, bw, bh, a, "TỪ TỰ HỌC ĐẾN LAN TỎA")
