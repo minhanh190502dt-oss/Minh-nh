@@ -1130,19 +1130,44 @@ def slogan_scene(t, a0):
         text(img, s, (W // 2, 270 + i * 150), SERIF(76 if i < 3 else 66, 800), VN_YEL if i < 3 else WHITE, a=c, glow=6, glow_color=(60, 0, 0))
     return img
 
+@functools.lru_cache(None)
+def group_photo():
+    """Ảnh tập thể đơn vị cho cảnh kết (giữ nguyên ảnh, không cắt khi dừng hình)."""
+    p = find_asset("tap_the")
+    if not p:
+        return None
+    ph = Image.open(p).convert("RGB")
+    return ImageOps.pad(ph, (W, H), Image.LANCZOS, color=(0, 0, 0)).convert("RGBA")
+
+
+@functools.lru_cache(None)
+def top_shade():
+    a = np.zeros((H, W), np.float32)
+    ys = np.arange(H, dtype=np.float32)
+    a[:] = np.clip(1 - ys / 340.0, 0, 1)[:, None] ** 1.3 * 215
+    arr = np.zeros((H, W, 4), np.uint8); arr[..., 3] = a.astype(np.uint8)
+    arr[..., 0] = 20; arr[..., 1] = 4; arr[..., 2] = 4
+    return Image.fromarray(arr, "RGBA")
+
+
 def end_card(t, a0):
-    img = gradient_bg((110, 14, 14), (30, 4, 6)).copy()
-    draw_particles(img, t, GOLD2, 160, 0.03, 2.6, 170, seed=12, up=True)
-    a = seg(t, a0 + 0.3, a0 + 1.6)
+    gp = group_photo()
+    if gp is None:
+        img = gradient_bg((110, 14, 14), (30, 4, 6)).copy()
+        draw_particles(img, t, GOLD2, 160, 0.03, 2.6, 170, seed=12, up=True)
+    else:
+        # thu nhỏ chậm từ 1.05 về 1.0 → các khung cuối hiển thị trọn vẹn bức ảnh
+        z = 1.05 - 0.05 * sm((t - a0) / 7.0)
+        img = zoom(gp, z, 0.5, 0.55).copy()
+    a = seg(t, a0 + 0.8, a0 + 2.0)
+    if gp is not None:
+        img.alpha_composite(with_alpha(top_shade(), a))
     lay, d = overlay(img)
-    d.line([(W // 2 - 560 * a, 380), (W // 2 + 560 * a, 380)], fill=rgba(GOLD, 255 * a), width=3)
-    d.line([(W // 2 - 560 * a, 760), (W // 2 + 560 * a, 760)], fill=rgba(GOLD, 255 * a), width=3)
+    d.line([(W // 2 - 600 * a, 148), (W // 2 + 600 * a, 148)], fill=rgba(GOLD, 255 * a), width=3)
     img.alpha_composite(lay)
-    text(img, UNIT, (W // 2, 460), SANS_B(64), GOLD2, a=a, glow=6, glow_color=(60, 0, 0))
-    b = seg(t, a0 + 1.6, a0 + 3.0)
-    parts = [p.strip() for p in CLOSING.split("–")]
-    text(img, " – ".join(parts[:2]) + " –", (W // 2, 590), SERIF(62, 800), WHITE, a=b, glow=6, glow_color=(60, 0, 0))
-    text(img, parts[2] + ".", (W // 2, 680), SERIF(62, 800), WHITE, a=seg(t, a0 + 2.4, a0 + 3.6), glow=6, glow_color=(60, 0, 0))
+    text(img, UNIT, (W // 2, 92), SANS_B(58), GOLD2, a=a, glow=6, glow_color=(40, 0, 0))
+    b = seg(t, a0 + 2.0, a0 + 3.2)
+    text(img, CLOSING + ".", (W // 2, 210), SERIF(52, 800), WHITE, a=b, glow=6, glow_color=(40, 0, 0))
     return img
 
 # ------------------------------------------------------------- scene logic
@@ -1372,13 +1397,15 @@ if __name__ == "__main__":
         sys.exit(0)
     jobs = []
     CH = 300
+    only = {int(x) for x in os.environ.get("ONLY", "").split(",") if x}
     for S in timing:
         nf = int(round(S["D"] * FPS))
         for f0 in range(0, nf, CH):
             jobs.append((S["id"], f0, min(nf, f0 + CH), os.path.join(BUILD, f"chunk_{S['id']}_{f0:05d}.mp4")))
+    todo = [j for j in jobs if not only or j[0] in only]
     with Pool(int(os.environ.get("JOBS", os.cpu_count()))) as pool:
-        for i, o in enumerate(pool.imap(render_chunk, jobs)):
-            print(f"[{i + 1}/{len(jobs)}] {os.path.basename(o)}", flush=True)
+        for i, o in enumerate(pool.imap(render_chunk, todo)):
+            print(f"[{i + 1}/{len(todo)}] {os.path.basename(o)}", flush=True)
     with open(os.path.join(BUILD, "chunks.txt"), "w") as f:
         for j in jobs:
             f.write(f"file '{os.path.basename(j[3])}'\n")

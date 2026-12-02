@@ -84,7 +84,7 @@ SCENES = [
         "id": 6,
         "name": "Kết thúc – Tiếp bước theo gương Bác",
         "lead_in": 1.0,
-        "tail": 9.0,   # thời gian cho dòng chữ kết phim
+        "tail": 11.0,  # cảnh kết: ảnh tập thể đơn vị + dòng chữ kết phim
         "lines": [
             "Hơn một thế kỷ đã trôi qua, nhưng tấm gương tự học của Chủ tịch Hồ Chí Minh vẫn còn nguyên giá trị.",
             "Học tập theo Bác, mỗi cán bộ, Kiểm sát viên hôm nay hãy không ngừng học tập, đổi mới tư duy, làm chủ tri thức và công nghệ.",
