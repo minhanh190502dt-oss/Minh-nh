@@ -27,11 +27,14 @@ Phần bỏ: đoạn mặt trước lặp lại (0:21–0:29), đoạn mặt sau
 > Đây là chân mày của bạn trước khi làm: lông thưa, trống nhiều, hai bên dáng lệch không đều. Bạn thích làm sợi, nhưng với chân mày lệch như vậy thì đi sợi không giải quyết được.
 
 **② ĐANG LÀM (0:26 – 0:30, khoảng 4 giây)**
-> Nên chị tư vấn bạn phun, phun công nghệ mới bên mình.
+> Nên chị tư vấn bạn làm phun mày, công nghệ mới bên mình.
 
 **③ SAU KHI LÀM (0:30 – 0:42, khoảng 12 giây)**
-> Và đây là kết quả: nhẹ nhàng, tự nhiên như vẽ chì, không bị đóng khung như công nghệ cũ. Hai bên đều lại, đúng dáng chân non bạn thích. Bạn ưng lắm luôn!
+> Và đây là kết quả: nhẹ nhàng, tự nhiên như vẽ chì, không bị đóng khung như công nghệ cũ. Hai bên đều lại, đúng dáng chân non mà bạn thích. Bạn rất ưng ý.
 
 ## Câu hook gợi ý (chữ trên đầu, 0:00 – 0:05)
 - "Mày lệch, lông thưa: SỢI hay PHUN?"
 - hoặc "Lông mày lệch: đi sợi KHÔNG cứu được!"
+
+## Bản lồng tiếng v3
+Giọng ①②③ do AI tạo, bắt chước 10 giây giọng gốc của chị (mô hình F5-TTS tiếng Việt). Giọng bắt đầu ở 0:15,4 · 0:26,2 · 0:30,1 · 0:35,0.
