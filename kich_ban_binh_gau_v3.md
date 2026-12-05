@@ -14,13 +14,13 @@
 | 5,6–9,6s | IMG_0695 đội nón cho gấu → IMG_0784 bạn nữ cầm 2 em gấu | **#1 XINH XỈU** · Nón Noel + khăn len, cầm đi đâu cũng sống ảo | Một là xinh xỉu: nón Noel, khăn len, cầm đi đâu chụp hình cũng đẹp. |
 | 9,6–14,2s | IMG_0699 rót trà sữa → IMG_0703 múc trân châu | **#2 NGON ĐẬM VỊ** · Hồng trà sữa công thức riêng của Muối · Topping gọi thêm thoải mái | Hai là ngon đậm vị: hồng trà sữa công thức riêng của Muối, topping thì gọi thêm thoải mái. |
 | 14,2–17,2s | IMG_0709 gấu matcha | **#3 MÓN NÀO CŨNG ĐỰNG ĐƯỢC** · Order món khác đựng bình gấu · **+20K** | Ba là món nào cũng đựng được: muốn món khác trong menu thì chỉ thêm 20K thôi. |
-| 17,2–21,7s | IMG_4761, 4745, 4748 – khách xếp hàng | **KHÁCH XẾP HÀNG RINH GẤU NÈ!** | Mới mở bán mà khách đã xếp hàng rinh gấu rồi nè! |
+| 17,2–21,7s | IMG_0783 hai bạn nhân viên tạo dáng → IMG_0782 bạn nữ cầm gấu vẫy | **BONUS: GIỮ BÌNH LÀM QUÀ NOEL** · Uống xong tặng hội bạn thân nè! | Bonus nữa nè: uống xong còn giữ bình làm quà Noel tặng hội bạn thân luôn! |
 | 21,7–24,2s | IMG_9723 – mặt tiền quán | **MỞ BÁN TỪ 6/12** · Muối House Tân Hồng | Gấu mở bán từ ngày 6/12 tại Muối House Tân Hồng. |
 | 24,2–26,2s | IMG_0785 – nhân viên cầm gấu trước quán | **SỐ LƯỢNG CÓ HẠN!** | Số lượng có hạn nha cả nhà! |
 | 26,2–29,7s | IMG_0787 – bạn nhân viên cắm ống hút, uống thử ("Oh yeah!") | **GHÉ MUỐI RINH GẤU LIỀN TAY NHA!** · **CHỈ 29K** | Ghé Muối rinh gấu liền tay đi! |
 
 ## Lời thoại đọc liền (nếu muốn thu giọng)
-> Chỉ với 29K là bạn đã sở hữu một bình gấu tại Muối House Tân Hồng rồi! Đây là 3 lý do bạn phải rinh em gấu này về liền nè! Một là xinh xỉu: nón Noel, khăn len, cầm đi đâu chụp hình cũng đẹp. Hai là ngon đậm vị: hồng trà sữa công thức riêng của Muối, topping thì gọi thêm thoải mái. Ba là món nào cũng đựng được: muốn món khác trong menu thì chỉ thêm 20K thôi. Mới mở bán mà khách đã xếp hàng rinh gấu rồi nè! Gấu mở bán từ ngày 6/12 tại Muối House Tân Hồng, số lượng có hạn nha cả nhà! Ghé Muối rinh gấu liền tay đi!
+> Chỉ với 29K là bạn đã sở hữu một bình gấu tại Muối House Tân Hồng rồi! Đây là 3 lý do bạn phải rinh em gấu này về liền nè! Một là xinh xỉu: nón Noel, khăn len, cầm đi đâu chụp hình cũng đẹp. Hai là ngon đậm vị: hồng trà sữa công thức riêng của Muối, topping thì gọi thêm thoải mái. Ba là món nào cũng đựng được: muốn món khác trong menu thì chỉ thêm 20K thôi. Bonus nữa nè: uống xong còn giữ bình làm quà Noel tặng hội bạn thân luôn! Gấu mở bán từ ngày 6/12 tại Muối House Tân Hồng, số lượng có hạn nha cả nhà! Ghé Muối rinh gấu liền tay đi!
 
 ## Khác với video 1 ở đâu
 - **Kiểu kể:** video 1 là giới thiệu theo lời thoại; video 2 là liệt kê "3 lý do", chữ dẫn chuyện, không cần giọng đọc.
