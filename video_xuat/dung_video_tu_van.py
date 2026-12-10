@@ -1,3 +1,4 @@
+# Giọng: lọc ồn nền, giảm ù/chói, de-ess, ấm nhẹ, nén nhẹ cho đều
 # Dựng video tư vấn: cắt lặng, zoom chậm, thẻ chữ nhấn trên đầu, phụ đề trắng + từ vàng/đỏ, SFX, giọng -11 LUFS
 import json, subprocess, sys, os, math, wave
 import numpy as np
@@ -368,9 +369,9 @@ def lufs(path):
 wav_ghi('work_voice.wav', voice / max(1e-6, np.abs(voice).max()) * 0.5)
 wav_ghi('work_fx.wav', fx / max(1e-6, np.abs(fx).max()) * 0.5)
 # giọng -11 LUFS (loudnorm 2 lượt), SFX thấp hơn giọng 22 dB
-p = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'work_voice.wav', '-af', 'highpass=f=80,loudnorm=I=-11:TP=-1:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
+p = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'work_voice.wav', '-af', 'highpass=f=90,afftdn=nr=18:nf=-35:tn=1,agate=threshold=0.03:ratio=2:range=0.3:attack=10:release=300,equalizer=f=350:t=q:w=1.0:g=-3,equalizer=f=170:t=q:w=1:g=1,equalizer=f=3000:t=q:w=1.2:g=1.5,deesser=i=0.3,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250:knee=6,loudnorm=I=-11:TP=-1:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
 js = json.loads(p.stderr[p.stderr.rfind('{'):])
-lv = f"highpass=f=80,loudnorm=I=-11:TP=-1:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
+lv = f"highpass=f=90,afftdn=nr=18:nf=-35:tn=1,agate=threshold=0.03:ratio=2:range=0.3:attack=10:release=300,equalizer=f=350:t=q:w=1.0:g=-3,equalizer=f=170:t=q:w=1:g=1,equalizer=f=3000:t=q:w=1.2:g=1.5,deesser=i=0.3,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250:knee=6,loudnorm=I=-11:TP=-1:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_voice.wav', '-af', lv + ',aresample=48000', 'work_voice_n.wav'], check=True)
 gfx = -33 - lufs('work_fx.wav')
 gm = -35 - lufs('nhac_nen.wav')  # nhạc thấp hơn giọng 24 dB
