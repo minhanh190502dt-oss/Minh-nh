@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
+TOC = 1.1  # tốc độ phát (chị muốn nhanh hơn chút)
 SRC = 'dl/IMG_1110.mov'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out/TuVan_vien_moi_xem_thu.mp4'
 ONLY = sys.argv[2:]  # optional: list of output seconds -> only render stills
@@ -324,7 +325,8 @@ if ONLY:
 # ---------- 6. ÂM ----------
 SR = 48000
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-vn', '-ac', '1', '-ar', str(SR), 'work_a48.wav'], check=True)
-wv = wave.open('work_a48.wav'); A = np.frombuffer(wv.readframes(wv.getnframes()), np.int16).astype(np.float32) / 32768
+subprocess.run([sys.executable, 'loc_on.py', 'work_a48.wav', 'work_a48_sach.wav', '2.0'], check=True)  # lọc ồn theo mẫu ồn thật
+wv = wave.open('work_a48_sach.wav'); A = np.frombuffer(wv.readframes(wv.getnframes()), np.int16).astype(np.float32) / 32768
 voice = []; F = int(0.012 * SR)
 for a, b in KEEP:
     s = A[int(a * SR):int(b * SR)].copy(); r = np.linspace(0, 1, F)
@@ -369,9 +371,9 @@ def lufs(path):
 wav_ghi('work_voice.wav', voice / max(1e-6, np.abs(voice).max()) * 0.5)
 wav_ghi('work_fx.wav', fx / max(1e-6, np.abs(fx).max()) * 0.5)
 # giọng -11 LUFS (loudnorm 2 lượt), SFX thấp hơn giọng 22 dB
-p = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'work_voice.wav', '-af', 'highpass=f=90,afftdn=nr=18:nf=-35:tn=1,agate=threshold=0.03:ratio=2:range=0.3:attack=10:release=300,equalizer=f=350:t=q:w=1.0:g=-3,equalizer=f=170:t=q:w=1:g=1,equalizer=f=3000:t=q:w=1.2:g=1.5,deesser=i=0.3,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250:knee=6,loudnorm=I=-11:TP=-1:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
+p = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'work_voice.wav', '-af', 'highpass=f=100,highpass=f=100,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=500:t=q:w=1.5:g=-2,equalizer=f=1200:t=q:w=4:g=4,equalizer=f=2000:t=q:w=1.2:g=2.5,aexciter=amount=1.5:drive=4:blend=0:freq=2500:ceil=12000,deesser=i=0.4,acompressor=threshold=0.125:ratio=2:attack=25:release=300:knee=8,loudnorm=I=-11:TP=-1:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
 js = json.loads(p.stderr[p.stderr.rfind('{'):])
-lv = f"highpass=f=90,afftdn=nr=18:nf=-35:tn=1,agate=threshold=0.03:ratio=2:range=0.3:attack=10:release=300,equalizer=f=350:t=q:w=1.0:g=-3,equalizer=f=170:t=q:w=1:g=1,equalizer=f=3000:t=q:w=1.2:g=1.5,deesser=i=0.3,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250:knee=6,loudnorm=I=-11:TP=-1:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
+lv = f"highpass=f=100,highpass=f=100,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=500:t=q:w=1.5:g=-2,equalizer=f=1200:t=q:w=4:g=4,equalizer=f=2000:t=q:w=1.2:g=2.5,aexciter=amount=1.5:drive=4:blend=0:freq=2500:ceil=12000,deesser=i=0.4,acompressor=threshold=0.125:ratio=2:attack=25:release=300:knee=8,loudnorm=I=-11:TP=-1:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_voice.wav', '-af', lv + ',aresample=48000', 'work_voice_n.wav'], check=True)
 gfx = -33 - lufs('work_fx.wav')
 gm = -35 - lufs('nhac_nen.wav')  # nhạc thấp hơn giọng 24 dB
@@ -389,7 +391,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_mix0.wav', '-af',
 NF = int(round(DUR * FPS))
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', 'work_cut.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-i', 'work_mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium',
+                        '-i', 'work_mix.wav', '-filter_complex', f'[0:v]setpts=PTS/{TOC},fps=30[v];[1:a]atempo={TOC}[a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium',
                         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 for i in range(NF):
     raw = dec.stdout.read(W * H * 3)
