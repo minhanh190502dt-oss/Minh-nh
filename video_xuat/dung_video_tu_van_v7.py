@@ -13,7 +13,7 @@ FONT = 'fonts/M.ttf'
 VANG, DO, TRANG, VIEN = (255, 216, 74), (255, 59, 59), (255, 255, 255), (233, 199, 102)
 
 # ---------- 1. CẮT (giây video thô) ----------
-KEEP = [(2.62, 8.30), (10.05, 15.00), (15.00, 20.08), (20.72, 25.64),
+KEEP = [(3.08, 8.30), (10.05, 15.00), (15.00, 20.08), (20.72, 25.64),
         (26.45, 34.22), (34.36, 40.30), (40.98, 44.98), (46.40, 47.34)]
 OFFS = []; acc = 0
 for a, b in KEEP:
@@ -55,7 +55,8 @@ NHAN_DO = ['nhồi nhét mực', 'đóng khung', 'dày', 'thâm']
 PD = []
 for txt, l in fixed:
     a = doi(l[0][0]); b = doi(l[-1][1]) + 0.12
-    if txt == 'nó tối lắm': txt = 'nó tối'  # chị dặn: chỉ để chữ "tối"
+    if txt == 'nó tối lắm': txt = 'nó tối'
+    txt = {'Cảm giác sẽ tối hơn': 'Cảm giác chị sẽ tối hơn', 'hình mẫu một chút xíu': 'cái hình mẫu một chút xíu'}.get(txt, txt)  # chị dặn: chỉ để chữ "tối"
     PD.append({'a': round(a, 2), 'b': round(b, 2), 't': txt})
 for i in range(len(PD) - 1):
     PD[i]['b'] = min(PD[i]['b'], PD[i + 1]['a'])
@@ -146,6 +147,7 @@ def the(at, b, items, panel=True, fade=True):
 THE = []
 # HOOK
 THE.append(the(0.0, 4.6, [
+    (ve_dong([('TƯ VẤN THẬT CHO KHÁCH', 'vang_dac')], 32, 'SemiBold', gian=6), 175, 0.05),
     (ve_dong([('Viền môi ', 'trang'), ('tối màu', 'do')], 64, 'SemiBold'), 228, 0.15),
     (ve_dong([('phun sao cho ', 'bac'), ('ĐẸP?', 'vang')], 92, 'Black'), 312, 0.3),
 ]))
