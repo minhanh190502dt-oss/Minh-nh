@@ -27,7 +27,7 @@ def doi(t):  # raw -> out
 loi = json.load(open('loi.json'))
 words = [w for s in loi for w in s['w']]
 SUA = {(16.40, 'nhò'): 'nhồi', (16.64, 'nhát'): 'nhét', (18.62, 'nhò'): 'nhồi', (18.86, 'nhát'): 'nhét',
-       (32.26, 'thử'): 'sắc', (32.44, 'thăm'): 'thắm', (41.42, 'nào'): 'nãy', (41.78, 'thì'): 'giờ',
+       (32.26, 'thử'): 'sắc', (32.44, 'thăm'): 'thâm', (41.42, 'nào'): 'nãy', (41.78, 'thì'): 'giờ',
        (42.10, 'tìm'): 'tư', (42.26, 'vấn'): 'vấn', (46.48, 'Ok'): 'Ok'}
 ws = []
 for a, b, t in words:
@@ -39,7 +39,7 @@ CHUNKS = ["Cảm giác sẽ tối hơn", "hình mẫu một chút xíu", "nhưng
  "Đối với cái viền môi", "của chị thì cái phần này", "nó tối lắm", "cho nên là em đi làm sao", "nó sáng nhẹ lên thôi",
  "Chứ em sẽ không cố", "nhồi nhét mực vào phần này", "môi của chị mà", "nhồi nhét mực vào cái phần này", "là nó sẽ bị",
  "đóng khung lại liền", "Đóng khung lại liền", "đối với khung môi của chị", "nếu mà đóng khung lại", "nó sẽ bị dày",
- "Cho nên em sẽ đi làm sao nè", "lòng môi em đi cho đậm", "cho tươi, cho đẹp", "nhưng mà cái viền", "thì em chỉ mix cái sắc thắm",
+ "Cho nên em sẽ đi làm sao nè", "lòng môi em đi cho đậm", "cho tươi, cho đẹp", "nhưng mà cái viền", "thì em chỉ mix cái sắc thâm",
  "cho nó ửng ửng nhẹ lên thôi", "Môi của chị nó dừng lại ở đó", "là kết quả đẹp xuất sắc nhất", "chứ không thể nào đòi hỏi",
  "mà cái viền nó đẹp", "giống như cái lòng được", "Dạ, nãy giờ em tư vấn kỹ", "để chị có thể hình dung",
  "được cái kết quả của mình luôn á", "Ok nha"]
@@ -49,10 +49,11 @@ for c in CHUNKS:
 assert k == len(ws), (k, len(ws))
 NHAN_VANG = ['tối hơn', 'lòng môi', 'đẹp', 'viền môi', 'sáng nhẹ', 'đậm', 'tươi', 'ửng', 'nhẹ lên',
              'xuất sắc nhất', 'kết quả', 'tư vấn kỹ', 'hình dung', 'khung môi']
-NHAN_DO = ['nhồi nhét mực', 'đóng khung', 'dày', 'tối lắm']
+NHAN_DO = ['nhồi nhét mực', 'đóng khung', 'dày', 'thâm']
 PD = []
 for txt, l in fixed:
     a = doi(l[0][0]); b = doi(l[-1][1]) + 0.12
+    if txt == 'nó tối lắm': txt = 'nó tối'  # chị dặn: chỉ để chữ "tối"
     PD.append({'a': round(a, 2), 'b': round(b, 2), 't': txt})
 for i in range(len(PD) - 1):
     PD[i]['b'] = min(PD[i]['b'], PD[i + 1]['a'])
@@ -151,7 +152,7 @@ THE.append(the(0.0, 4.6, [
 t0 = doi(11.55)
 THE.append(the(t0, doi(14.98), [
     (ve_dong([('VIỀN MÔI CỦA CHỊ', 'vang_dac')], 32, 'SemiBold', gian=6), 190, 0.0),
-    (nhan('TỐI LẮM', 'x', 'do', 44), 255, 0.25),
+    (nhan('TỐI', 'x', 'do', 44), 255, 0.25),
     (ve_dong([('→ làm ', 'trang'), ('SÁNG NHẸ', 'vang'), (' lên', 'trang')], 66, 'ExtraBold'), 352, doi(14.08) - t0),
 ]))
 # Sai lầm: nhồi nhét mực -> đóng khung, dày
@@ -246,7 +247,11 @@ def to_mau(txt):
                 if ok:
                     for j in range(i, i + len(k)): marks[j] = col
                 i = low.find(k, i + 1)
-    doan = [];
+    i = low.find("tối") if low == "nó tối" else -1  # tô đỏ chữ "tối"
+    while i >= 0:
+        for j in range(i, i + 3): marks[j] = "do"
+        i = -1
+    doan = []
     for ch, m in zip(txt, marks):
         m = m or 'trang'
         if doan and doan[-1][1] == m: doan[-1][0] += ch
@@ -368,9 +373,16 @@ js = json.loads(p.stderr[p.stderr.rfind('{'):])
 lv = f"highpass=f=80,loudnorm=I=-11:TP=-1:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_voice.wav', '-af', lv + ',aresample=48000', 'work_voice_n.wav'], check=True)
 gfx = -33 - lufs('work_fx.wav')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_voice_n.wav', '-i', 'work_fx.wav', '-filter_complex',
-                f"[1:a]volume={gfx}dB[f];[0:a][f]amix=inputs=2:normalize=0,alimiter=limit=0.95,aformat=channel_layouts=stereo[a]",
-                '-map', '[a]', '-ar', '48000', 'work_mix.wav'], check=True)
+gm = -35 - lufs('nhac_nen.wav')  # nhạc thấp hơn giọng 24 dB
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_voice_n.wav', '-i', 'work_fx.wav', '-i', 'nhac_nen.wav', '-filter_complex',
+                f"[1:a]volume={gfx}dB,aformat=channel_layouts=stereo[f];[2:a]lowpass=f=7000,volume={gm}dB,aformat=channel_layouts=stereo[m];"
+                f"[0:a]aformat=channel_layouts=stereo[v];[v][f][m]amix=inputs=3:normalize=0[a]",
+                '-map', '[a]', '-ar', '48000', 'work_mix0.wav'], check=True)
+p = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'work_mix0.wav', '-af', 'loudnorm=I=-11:TP=-1:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
+js = json.loads(p.stderr[p.stderr.rfind('{'):])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work_mix0.wav', '-af',
+                f"loudnorm=I=-11:TP=-1:LRA=9:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true,aresample=48000",
+                'work_mix.wav'], check=True)
 
 # ---------- 7. DỰNG ----------
 NF = int(round(DUR * FPS))
